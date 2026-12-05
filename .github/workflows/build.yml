@@ -1,0 +1,24 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --no-daemon
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find . -path "*outputs/apk/debug/*.apk" | head -n1)
+          cp "$APK" app.apk
+          gh release create "build-${{ github.run_number }}" app.apk --repo ${{ github.repository }} --title "Build ${{ github.run_number }}" --notes "auto"
