@@ -1,4 +1,4 @@
-package app.netpro.wifi
+package app.netpro.clean
 
 import android.content.Context
 import android.graphics.Canvas

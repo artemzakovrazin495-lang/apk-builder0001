@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "app.netpro.wifi"
+    namespace = "app.netpro.clean"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.netpro.wifi"
+        applicationId = "app.netpro.clean"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
